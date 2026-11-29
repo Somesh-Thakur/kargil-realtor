@@ -11,6 +11,23 @@
 // moreReels (optional): extra reels of the same listing, e.g. ["reel2"] -> reel2.mp4 + reel2.webp
 window.LISTINGS = [
   {
+    id: "kharadi-resto-4000",
+    title: "4,000 sq ft restaurant space, Kharadi",
+    type: "Restaurant",
+    area: "Kharadi",
+    location: "Kharadi, Pune",
+    size: 4000,
+    sizeKind: "sq ft carpet",
+    rent: 99999999,
+    rentLabel: "On request",
+    rentNote: "call for rent and terms",
+    features: ["4,000 sq ft carpet", "Glass frontage", "Natural light", "Open floor", "Good for a restaurant, café or lounge"],
+    posted: "2026-11-29",
+    status: "available",
+    preview: true,
+    reel: true,
+  },
+  {
     id: "vn-shop-570",
     title: "Ground-floor shop near Symbiosis, Viman Nagar",
     type: "Shop",
