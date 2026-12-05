@@ -11,6 +11,21 @@
 // moreReels (optional): extra reels of the same listing, e.g. ["reel2"] -> reel2.mp4 + reel2.webp
 window.LISTINGS = [
   {
+    id: "kharadi-shop-600",
+    title: "Road-facing ground-floor shop, Kharadi",
+    type: "Shop",
+    area: "Kharadi",
+    location: "Kharadi – Chandannagar Road, Pune",
+    size: 600,
+    sizeKind: "sq ft carpet",
+    rent: 65000,
+    features: ["Ground floor", "Facing Kharadi – Chandannagar Road", "Long, open layout", "Good for retail, clinic, salon or café"],
+    posted: "2026-12-05",
+    status: "available",
+    preview: true,
+    reel: true,
+  },
+  {
     id: "kharadi-resto-4000",
     title: "4,000 sq ft restaurant space, Kharadi",
     type: "Restaurant",
