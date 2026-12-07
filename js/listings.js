@@ -11,6 +11,21 @@
 // moreReels (optional): extra reels of the same listing, e.g. ["reel2"] -> reel2.mp4 + reel2.webp
 window.LISTINGS = [
   {
+    id: "vn-office-750",
+    title: "12-seat office in Viman Nagar",
+    type: "Office",
+    area: "Viman Nagar",
+    location: "Viman Nagar, Pune",
+    size: 750,
+    sizeKind: "sq ft",
+    rent: 60000,
+    features: ["12 workstations", "1 private cabin", "Meeting room", "Furnished"],
+    posted: "2026-12-07",
+    status: "available",
+    preview: true,
+    reel: true,
+  },
+  {
     id: "vn-office-980",
     title: "Furnished 9-seat office in Viman Nagar",
     type: "Office",
