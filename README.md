@@ -46,7 +46,7 @@ then open http://localhost:8090
 
 ## Online (GitHub Pages, free)
 
-Live at **https://somesh-thakur.github.io/kargil-realtor/** (repo `Somesh-Thakur/kargil-realtor`).
+Live at **https://kargilrealtor.someshthakur.tech/** (repo `Somesh-Thakur/kargil-realtor`).
 To publish changes: `git add -A`, `git commit -m "..."`, `git push` from this folder; the site updates about a minute later.
 
 ### Custom domain (when the owner decides)

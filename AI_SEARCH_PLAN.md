@@ -23,7 +23,7 @@ Google profile suspended.
 - Name: **Kargil Realtor**
 - Phone / WhatsApp: **098811 54098** (+91 98811 54098)
 - Address: **Trimurti Building, Shop No. 2, near Reliance Mart, behind Bapusaheb Pathare Bungalow, Kharadi, Pune 411014**
-- Website: **https://someshthakur.tech/kargil-realtor/** (change it everywhere if you buy your own domain later)
+- Website: **https://kargilrealtor.someshthakur.tech/** (change it everywhere if you buy your own domain later)
 
 ## 1. Google Business Profile (do first, 1 hour)
 
@@ -76,8 +76,8 @@ no copy-paste ads: they get removed and can hurt the name.
 
 ## 6. For the website person
 
-- Add `https://someshthakur.tech/kargil-realtor/` to the main site's `sitemap.xml` (repo `Somesh-Thakur.github.io`),
-  and submit it in Google Search Console and Bing Webmaster Tools.
+- Add `https://kargilrealtor.someshthakur.tech/` as a property in Google Search Console and Bing Webmaster Tools
+  and submit `https://kargilrealtor.someshthakur.tech/sitemap.xml` (robots.txt already points to it).
 - After every listing change run `node scripts/sync-static.js` (see README).
 - If the client buys its own domain, update the canonical link, JSON-LD, `llms.txt` and every directory listing.
 

@@ -6,7 +6,7 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.join(__dirname, "..");
-const SITE = "https://someshthakur.tech/kargil-realtor/";
+const SITE = "https://kargilrealtor.someshthakur.tech/";
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const write = (f, s) => fs.writeFileSync(path.join(root, f), s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

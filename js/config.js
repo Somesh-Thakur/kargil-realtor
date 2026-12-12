@@ -11,8 +11,8 @@ window.KARGIL = {
   googleUrl: "https://share.google/iwLVK33JDL8mWN1Td",
   mapEmbed: "https://www.google.com/maps?q=Kargil+Realtor,+Kharadi,+Pune&output=embed",
   // Channels (buttons stay hidden while a link is empty)
-  instagramUrl: "https://www.instagram.com/connectpunecommercial/",
-  instagramHandle: "@connectpunecommercial",
+  instagramUrl: "https://www.instagram.com/kargilrealtor.official/",
+  instagramHandle: "@kargilrealtor.official",
   youtubeUrl: "https://www.youtube.com/@Pune-Commercial-Connect",
   youtubeName: "Pune Commercial Connect",
 };
