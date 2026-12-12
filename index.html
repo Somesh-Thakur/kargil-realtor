@@ -13,10 +13,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://someshthakur.tech/kargil-realtor/" />
   <meta property="og:image" content="https://someshthakur.tech/kargil-realtor/assets/og.jpg" />
-  <!-- fonts are self-hosted (no trip to Google), the two used above the fold are preloaded -->
-  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- fonts are self-hosted (no trip to Google), the one used above the fold is preloaded -->
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/mascot-broker.webp" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="css/site.css" />
   <script type="application/ld+json">
   {
@@ -38,8 +36,16 @@
       "addressCountry": "IN"
     },
     "hasMap": "https://www.google.com/maps?q=Kargil+Realtor,+Kharadi,+Pune",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "19:00"
+    }],
     "sameAs": [
+      "https://www.instagram.com/kargil_realtor_pune/",
       "https://www.instagram.com/connectpunecommercial/",
+      "https://www.youtube.com/@KargilRealtor_Pune",
       "https://www.youtube.com/@Pune-Commercial-Connect"
     ],
     "description": "Commercial real estate broker based in Kharadi, Pune: office space from 500 sq ft to 1 lakh sq ft for IT, ITeS and non-IT companies, built-to-suit offices, serviced offices, shops, showrooms, restaurant spaces and commercial property for investment. Buy, lease or rent.",
@@ -85,7 +91,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#spaces">Spaces</a>
         <a href="#services">Services</a>
-        <a href="#reels">Reels</a>
+        <a href="#reels">Video tours</a>
         <a href="#reviews">Reviews</a>
         <a href="#enquire">Enquire</a>
         <a href="#contact">Contact</a>
@@ -103,7 +109,7 @@
   </header>
 
   <main>
-    <!-- HERO: the broker points at a rent card that flips through live listings -->
+    <!-- HERO: a rent card that cycles through live listings -->
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
@@ -120,7 +126,6 @@
         </div>
 
         <div class="hero__stage" aria-label="Latest spaces">
-          <img class="hero__mascot" src="assets/mascot-broker.webp" alt="Kargil Realtor's cartoon broker pointing at the latest listing" width="440" height="643" fetchpriority="high" />
           <button class="rentcard" id="rentcard" type="button" aria-live="polite">
             <span class="rentcard__tab">For rent</span>
             <span class="rentcard__photo"><img id="rc-img" alt="" /></span>
@@ -211,7 +216,6 @@
 
         <!-- always visible under the listings -->
         <aside class="more" aria-labelledby="more-title">
-          <img class="more__mascot" src="assets/mascot-broker.webp" alt="" width="440" height="643" loading="lazy" />
           <div class="more__copy">
             <h2 id="more-title">Didn't find a space you like?</h2>
             <p>Call or WhatsApp us on <a data-tel><strong data-phone>098811 54098</strong></a>. Many spaces never make it online, and we'll guide you to more options that fit your area and budget.</p>
@@ -265,7 +269,7 @@
           </li>
           <li>
             <h3>Shops and restaurant spaces</h3>
-            <p>Street-facing shops and food spaces, like the ones in our reels.</p>
+            <p>Street-facing shops and food spaces on busy roads.</p>
             <span class="svc__tag">Retail &amp; F&amp;B</span>
           </li>
         </ul>
@@ -283,8 +287,8 @@
     <section class="reels" id="reels">
       <div class="wrap">
         <div class="reels__head">
-          <h2>Every space gets its own reel</h2>
-          <p>Short, funny video tours, so you see the real space before you visit.</p>
+          <h2>Video tour of every space</h2>
+          <p>Short video walkthroughs, so you see the real space before you visit.</p>
           <div class="follow">
             <a class="btn btn--ig" data-ig target="_blank" rel="noopener" hidden><span>Follow <b data-ig-handle></b> on Instagram</span></a>
             <a class="btn btn--yt" data-yt target="_blank" rel="noopener" hidden><span>Subscribe to <b data-yt-name></b> on YouTube</span></a>
@@ -306,7 +310,7 @@
     <!-- HOW IT WORKS (a real sequence) -->
     <section class="steps">
       <div class="wrap">
-        <h2>From reel to keys</h2>
+        <h2>How we work</h2>
         <ol class="steps__list">
           <li><h3>Tell us what you need</h3><p>Area, size, seats and budget, on a call or WhatsApp.</p></li>
           <li><h3>Get a video shortlist</h3><p>We send tours of matching spaces, so you only visit the ones worth seeing.</p></li>
@@ -352,7 +356,7 @@
           </div>
           <div id="copy-own" hidden>
             <h2 id="owners">Own a commercial space? Let's rent or sell it.</h2>
-            <p>Send us the details. We visit, shoot a reel and show it to people looking for exactly that kind of space.</p>
+            <p>Send us the details. We visit, shoot a video tour and show it to people looking for exactly that kind of space.</p>
           </div>
         </div>
 

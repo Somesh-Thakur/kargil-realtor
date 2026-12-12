@@ -10,7 +10,7 @@ website/
   js/listings.js        THE LISTINGS: add / edit / mark rented here
   js/app.js             filters, rent card, video previews, WhatsApp links
   assets/listings/<id>/ poster.jpg, preview.mp4 (optional), reel.mp4 + reel.jpg (optional)
-  assets/mascot-broker.png, assets/og.jpg (share image), favicon.svg
+  assets/og.jpg (share image), favicon.svg
 ```
 
 ## Add a new property (2 steps)

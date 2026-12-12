@@ -5,7 +5,7 @@ window.KARGIL = {
   phoneDisplay: "098811 54098",
   phoneIntl: "919881154098", // used for tel: and WhatsApp links
   address: "Trimurti Building, Shop No. 2, near Reliance Mart, behind Bapusaheb Pathare Bungalow, Kharadi, Pune 411014",
-  hours: "Open until 7 PM",
+  hours: "Open every day, 10 AM to 7 PM",
   googleRating: 4.8,
   googleReviews: 51,
   googleUrl: "https://share.google/iwLVK33JDL8mWN1Td",

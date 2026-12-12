@@ -61,6 +61,7 @@ write(
 
 - Phone and WhatsApp: ${K.phoneDisplay} (+${K.phoneIntl})
 - Office: ${K.address}
+- Hours: ${K.hours}
 - Website: ${SITE}
 - Instagram: ${K.instagramUrl}
 - YouTube: ${K.youtubeUrl}
