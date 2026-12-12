@@ -23,6 +23,10 @@ website/
    (`--bright 1.6` for dark footage; a photo also works as `--poster`.)
 2. Copy a block in `js/listings.js`, give it the same `id`, fill in title, type, area, size, rent, features and `posted` date.
 
+3. Run `node scripts/sync-static.js` (from this folder). It copies the listings and FAQ into plain HTML,
+   `llms.txt` and `sitemap.xml`, so Google and AI assistants can read them without running JavaScript.
+   Do this after any change to `js/listings.js` or the FAQ, including marking a space rented.
+
 New listings show a red "New" badge for 7 days and appear first.
 
 ## Mark a property as rented
