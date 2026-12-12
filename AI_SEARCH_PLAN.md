@@ -74,7 +74,7 @@ Answer genuinely useful questions (typical rents per sq ft, what to check in a l
 and say openly that you're a broker at Kargil Realtor. One helpful answer a week is plenty. No fake accounts and
 no copy-paste ads: they get removed and can hurt the name.
 
-## 6. For the website person (Somesh)
+## 6. For the website person
 
 - Add `https://someshthakur.tech/kargil-realtor/` to the main site's `sitemap.xml` (repo `Somesh-Thakur.github.io`),
   and submit it in Google Search Console and Bing Webmaster Tools.
