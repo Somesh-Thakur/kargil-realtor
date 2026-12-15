@@ -105,7 +105,7 @@ p { margin: 0; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 76px); align-items: center; padding-block: clamp(42px, 5vw, 76px) 34px; }
 .hero__location { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; color: #4d5862; font-weight: 700; font-size: .95rem; }
 .hero__location::before { content: ""; width: 24px; height: 2px; background: #9a6c14; flex: none; }
-.hero h1 { max-width: 13ch; font-size: clamp(2.65rem, 5.6vw, 5rem); font-weight: 730; line-height: .98; letter-spacing: -.06em; }
+.hero h1 { max-width: 13ch; font-size: clamp(2.65rem, 5.6vw, 5rem); font-weight: 730; line-height: .98; letter-spacing: -.06em; text-wrap: balance; }
 .hero__sub { margin-top: 1.35rem; font-size: clamp(1rem, 1.6vw, 1.16rem); max-width: 40ch; color: #435465; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.55rem; }
 .hero__ctas .btn--ghost { border-color: #b3b5b5; background: transparent; }
@@ -130,7 +130,7 @@ p { margin: 0; }
 .rentcard__price { font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 750; }
 .rentcard__action { position: absolute; bottom: 25px; right: 22px; border-bottom: 1px solid #fff8; padding-bottom: 2px; font-size: .86rem; font-weight: 700; }
 .rentcard:hover .rentcard__action { border-color: var(--yellow); color: var(--yellow); }
-.featured__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; color: var(--grey); font-size: .88rem; }
+.featured__toolbar { display: flex; align-items: center; gap: 16px; padding-top: 8px; color: var(--grey); font-size: .88rem; }
 .featured__controls { display: flex; gap: 6px; }
 .featured__controls button {
   display: grid; place-items: center; min-width: 42px; min-height: 42px; padding: 0;
