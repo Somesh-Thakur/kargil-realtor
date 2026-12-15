@@ -65,50 +65,50 @@
     }),
   );
 
-  const available = ALL.filter((l) => !gone(l));
+  const available = ALL.filter((listing) => !gone(listing));
 
-  // ---------- hero rent card ----------
-  const card = $("#rentcard");
-  const dots = $("#rc-dots");
-  let rcIndex = 0;
-  let rcTimer;
-  const showRent = (i, animate = true) => {
-    rcIndex = (i + available.length) % available.length;
-    const l = available[rcIndex];
-    const paint = () => {
-      $("#rc-img").src = asset(l, "poster.webp");
-      $("#rc-img").alt = l.title;
-      $("#rc-what").textContent = `${l.type} in ${l.area}`;
-      $("#rc-price").textContent = rentText(l);
-      $("#rc-meta").textContent = l.rentLabel ? l.rentNote : `${sizeText(l)}, ${unit(l)}`;
-      $(".rentcard__tab").textContent = isSale(l) ? "For sale" : "For rent";
-      $$("button", dots).forEach((d, j) => d.setAttribute("aria-selected", String(j === rcIndex)));
+  // Choose representative properties, falling back to other listings as stock changes.
+  const preferred = ["office-1307-1308", "kharadi-shop-600", "vn-office-1860"];
+  const featured = [
+    ...preferred.map((id) => available.find((listing) => listing.id === id)).filter(Boolean),
+    ...available.filter((listing) => !preferred.includes(listing.id)),
+  ].slice(0, 3);
+  if (featured.length) {
+    let current = 0;
+    const paintFeatured = () => {
+      const listing = featured[current];
+      $("#rc-img").src = asset(listing, "poster.webp");
+      $("#rc-img").alt = listing.title;
+      $("#rc-what").textContent = listing.title;
+      $("#rc-meta").textContent = listing.rentNote && listing.rentLabel
+        ? listing.rentNote : `${listing.area} · ${sizeText(listing)}`;
+      $("#rc-price").textContent = listing.rentLabel && !isSale(listing)
+        ? rentText(listing) : `${rentText(listing)} · ${unit(listing)}`;
+      $(".rentcard__tab").textContent = isSale(listing) ? "For sale" : "For rent";
+      $("#featured-count").textContent = `Featured property ${current + 1} of ${featured.length}`;
     };
-    if (animate && !reduceMotion) {
-      card.classList.remove("is-flipping");
-      void card.offsetWidth;
-      card.classList.add("is-flipping");
-      setTimeout(paint, 250);
-    } else paint();
-  };
-  available.forEach((l, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-label", l.title);
-    b.addEventListener("click", () => {
-      showRent(i);
-      restartTimer();
-    });
-    dots.append(b);
+    const moveFeatured = (step) => {
+      current = (current + step + featured.length) % featured.length;
+      paintFeatured();
+    };
+    $("#featured-prev").addEventListener("click", () => moveFeatured(-1));
+    $("#featured-next").addEventListener("click", () => moveFeatured(1));
+    $("#rentcard").addEventListener("click", () => openDetail(featured[current]));
+    $("#featured-controls").hidden = featured.length === 1;
+    paintFeatured();
+    $("#featured").hidden = false;
+  }
+
+  const mobileMenu = $(".mobile-menu");
+  mobileMenu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) mobileMenu.open = false;
   });
-  const restartTimer = () => {
-    clearInterval(rcTimer);
-    if (!reduceMotion) rcTimer = setInterval(() => showRent(rcIndex + 1), 3800);
-  };
-  card.addEventListener("click", () => openDetail(available[rcIndex]));
-  showRent(0, false);
-  restartTimer();
+  mobileMenu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu.open) {
+      mobileMenu.open = false;
+      $("summary", mobileMenu).focus();
+    }
+  });
 
   // ---------- filters + grid ----------
   const grid = $("#grid");
@@ -122,14 +122,14 @@
         <div class="card__media" role="button" tabindex="0" aria-label="Open ${l.title}">
           <img src="${asset(l, "poster.webp")}" alt="${l.title}" loading="lazy" width="640" height="800" />
           ${l.preview ? `<video muted playsinline loop preload="none" src="${asset(l, "preview.mp4")}"></video>` : ""}
-          <span class="card__type">${l.type}</span>
+          <span class="card__type">${l.type} · ${isSale(l) ? "For sale" : "For rent"}</span>
           ${isNew(l) && !gone(l) ? `<span class="card__new">New</span>` : ""}
           ${l.reel ? `<span class="card__reel"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Video tour</span>` : ""}
-          <span class="card__price"><strong>${rentText(l)}</strong><small>${unit(l)}</small></span>
         </div>
         <div class="card__body">
           <h3>${l.title}</h3>
           <p class="card__loc">${l.location}</p>
+          <p class="card__price"><strong>${rentText(l)}</strong><small>${unit(l)}</small></p>
           <ul class="card__facts">
             <li>${sizeText(l)}</li>
             ${l.features.slice(0, 2).map((f) => `<li>${f}</li>`).join("")}
@@ -147,9 +147,11 @@
     const type = f.get("type");
     const area = f.get("area");
     const deal = f.get("deal");
-    const [lo, hi] = f.get("budget") === "all" ? [0, Infinity] : f.get("budget").split("-").map(Number);
-    // the monthly budget filter only applies to rentals; sale listings pass when no budget is chosen
-    const inBudget = (l) => (isSale(l) ? f.get("budget") === "all" : l.rent >= lo && l.rent <= hi);
+    const budgetControl = form.elements.budget;
+    budgetControl.disabled = deal === "Sale";
+    const budget = budgetControl.disabled ? "all" : budgetControl.value;
+    const [lo, hi] = budget === "all" ? [0, Infinity] : budget.split("-").map(Number);
+    const inBudget = (l) => (isSale(l) ? budget === "all" : l.rent >= lo && l.rent <= hi);
     let list = ALL.filter(
       (l) =>
         (type === "all" || l.type === type) &&
@@ -164,7 +166,13 @@
     if (sort === "size-desc") list.sort((a, b) => (b.size || 0) - (a.size || 0));
     if (sort === "new") list.sort((a, b) => gone(a) - gone(b) || b.posted.localeCompare(a.posted));
     grid.innerHTML = list.map(cardHTML).join("");
-    $("#empty").hidden = list.length > 0;
+    const empty = $("#empty");
+    empty.hidden = list.length > 0;
+    $("#empty-buy").hidden = deal !== "Sale";
+    $(".btn--wa", empty).hidden = deal === "Sale";
+    $("#empty-copy").textContent = deal === "Sale"
+      ? "No listed properties match these purchase filters. Share your budget and area and we’ll check for options."
+      : "No space matches these filters. Tell us what you need and we’ll check for options.";
     const n = list.filter((l) => !gone(l)).length;
     $("#count").textContent = `${n} space${n === 1 ? "" : "s"} available`;
     wireCards();
@@ -355,11 +363,17 @@
   };
   tabNeed.addEventListener("click", () => showTab(false));
   tabOwn.addEventListener("click", () => showTab(true));
-  // old links to #owners still land on the owner form
-  if (location.hash === "#owners") {
+  const openOwnerForm = () => {
+    if (location.hash !== "#owners") return;
     showTab(true);
     $("#enquire").scrollIntoView();
-  }
+  };
+  openOwnerForm();
+  window.addEventListener("hashchange", openOwnerForm);
+  $(".property-paths a[href='#owners']").addEventListener("click", () => {
+    showTab(true);
+    $("#enquire").scrollIntoView();
+  });
 
   // ---------- requirement form -> WhatsApp ----------
   $("#needform").addEventListener("submit", (e) => {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kargil Realtor – Commercial real estate broker in Kharadi, Pune | Offices, shops & showrooms</title>
   <meta name="description" content="Kargil Realtor is a commercial real estate broker based in Kharadi, Pune (4.8★ on Google, 51 reviews). Office space from 500 sq ft to 1 lakh sq ft, serviced offices, shops, showrooms and restaurant spaces to buy, lease or rent in Kharadi, Viman Nagar, Hadapsar and across Pune." />
-  <meta name="theme-color" content="#FFD400" />
+  <meta name="theme-color" content="#0f2a44" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://kargilrealtor.someshthakur.tech/" />
   <meta property="og:title" content="Kargil Realtor – Commercial real estate broker in Kharadi, Pune" />
@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://kargilrealtor.someshthakur.tech/assets/og.jpg" />
   <!-- fonts are self-hosted (no trip to Google), the one used above the fold is preloaded -->
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,63 +88,75 @@
         </span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#spaces">Spaces</a>
+        <a href="#spaces">Properties</a>
+        <a href="commercial-buy/?src=business-site">Buy property</a>
         <a href="#services">Services</a>
         <a href="#reels">Video tours</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#enquire">Enquire</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="social" aria-label="Our channels">
-        <a class="social__btn social__btn--ig" data-ig target="_blank" rel="noopener" aria-label="Instagram" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.4.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.4.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.4-.1-4s0-3 .1-4C4 3.7 5.3 2.4 8 2.3c1 0 1.3-.1 4-.1Z"/></svg>
-        </a>
-        <a class="social__btn social__btn--yt" data-yt target="_blank" rel="noopener" aria-label="YouTube" hidden>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z"/></svg>
-        </a>
-      </div>
-      <a class="btn btn--call" data-tel>Call us</a>
+      <a class="btn btn--call" href="tel:+919881154098" data-tel>Call us</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="#spaces">Properties</a>
+          <a href="commercial-buy/?src=business-site">Buy property</a>
+          <a href="#services">Services</a>
+          <a href="#reels">Video tours</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main>
-    <!-- HERO: a rent card that cycles through live listings -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="home-title">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <h1>Office space, showrooms and shops in Kharadi and Pune. Buy, lease or rent.</h1>
-          <p class="hero__sub">From a single serviced desk to 1 lakh sq ft for IT, ITeS and non-IT companies. Watch the video tour, then WhatsApp us to book a site visit.</p>
+          <p class="hero__location">Kharadi, Viman Nagar &amp; East Pune</p>
+          <h1 id="home-title">Commercial property in East Pune</h1>
+          <p class="hero__sub">Buy or lease offices, shops and showrooms. Compare real spaces, watch property tours and arrange a visit with our Kharadi team.</p>
           <div class="hero__ctas">
-            <a class="btn btn--primary" href="#spaces">See available spaces</a>
             <a class="btn btn--primary" href="commercial-buy/?src=business-site">Buy commercial property</a>
-            <a class="btn btn--wa" data-wa="Hi Kargil Realtor, I'm looking for a commercial space in Pune.">WhatsApp us</a>
+            <a class="btn btn--ghost" href="#spaces">Browse available spaces</a>
           </div>
           <a class="rating" data-google target="_blank" rel="noopener">
             <span class="rating__stars" aria-hidden="true">★★★★★</span>
-            <span><strong data-rating>4.8</strong> on Google, <span data-reviews>51</span> reviews</span>
+            <span><strong data-rating>4.8</strong> on Google</span>
           </a>
         </div>
-
-        <div class="hero__stage" aria-label="Latest spaces">
+        <div class="hero__stage" id="featured" aria-label="Featured properties" hidden>
           <button class="rentcard" id="rentcard" type="button" aria-live="polite">
-            <span class="rentcard__tab">For rent</span>
-            <span class="rentcard__photo"><img id="rc-img" alt="" /></span>
+            <span class="rentcard__photo"><img id="rc-img" alt="" fetchpriority="high" /></span>
+            <span class="rentcard__tab"></span>
             <span class="rentcard__body">
               <span class="rentcard__what" id="rc-what"></span>
-              <span class="rentcard__price" id="rc-price"></span>
               <span class="rentcard__meta" id="rc-meta"></span>
+              <span class="rentcard__price" id="rc-price"></span>
             </span>
+            <span class="rentcard__action">View property <span aria-hidden="true">↗</span></span>
           </button>
-          <div class="rentcard__dots" id="rc-dots" role="tablist" aria-label="Choose a listing"></div>
+          <div class="featured__toolbar" id="featured-controls">
+            <span id="featured-count" aria-live="polite"></span>
+            <div class="featured__controls">
+              <button type="button" id="featured-prev" aria-label="Previous featured property">‹</button>
+              <button type="button" id="featured-next" aria-label="Next featured property">›</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <nav class="wrap property-paths" aria-label="Property services">
+      <a href="commercial-buy/?src=business-site"><strong>Buy or invest</strong><span>Request a purchase shortlist</span><span class="property-paths__arrow" aria-hidden="true">↗</span></a>
+      <a href="#spaces"><strong>Rent or lease</strong><span>Browse spaces and video tours</span><span class="property-paths__arrow" aria-hidden="true">↘</span></a>
+      <a href="#owners"><strong>List a property</strong><span>Find buyers or tenants</span><span class="property-paths__arrow" aria-hidden="true">↘</span></a>
+    </nav>
 
     <!-- LISTINGS -->
     <section class="spaces" id="spaces">
       <div class="wrap">
         <div class="spaces__head">
-          <h2>Available right now</h2>
+          <h2>Browse commercial spaces</h2>
           <p class="count" id="count" aria-live="polite"></p>
         </div>
 
@@ -211,7 +223,8 @@
 <!-- LISTINGS:END -->
         </ul>
         <div class="empty" id="empty" hidden>
-          <p>No space matches these filters yet. Tell us what you need and we'll find it.</p>
+          <p id="empty-copy">No space matches these filters. Tell us what you need and we’ll check for options.</p>
+          <a class="btn btn--primary" id="empty-buy" href="commercial-buy/?src=business-site" hidden>Request a purchase shortlist</a>
           <a class="btn btn--wa" data-wa="Hi Kargil Realtor, I couldn't find the right space on your website. I need:">WhatsApp your requirement</a>
         </div>
 
@@ -411,7 +424,7 @@
          Edit the answers in the FAQPage JSON-LD in <head>, then run node scripts/sync-static.js -->
     <section class="faq" id="faq">
       <div class="wrap">
-        <h2>Questions people ask us</h2>
+        <h2>Frequently asked questions</h2>
 <!-- FAQ:START -->
         <div class="faq__list">
           <details>
@@ -507,6 +520,6 @@
 
   <script src="js/config.js" defer></script>
   <script src="js/listings.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=2" defer></script>
 </body>
 </html>
