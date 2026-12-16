@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://kargilrealtor.someshthakur.tech/assets/og.jpg" />
   <!-- fonts are self-hosted (no trip to Google), the one used above the fold is preloaded -->
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=4" />
+  <link rel="stylesheet" href="css/site.css?v=5" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -300,14 +300,30 @@
     <!-- REELS -->
     <section class="reels" id="reels">
       <div class="wrap">
-        <div class="reels__head">
-          <h2>Video tour of every space</h2>
-          <p>Short video walkthroughs, so you see the real space before you visit.</p>
-          <div class="follow">
-            <a class="btn btn--ig" data-ig target="_blank" rel="noopener" hidden><span>Follow <b data-ig-handle></b> on Instagram</span></a>
-            <a class="btn btn--yt" data-yt target="_blank" rel="noopener" hidden><span>Subscribe to <b data-yt-name></b> on YouTube</span></a>
-          </div>
+        <div class="reels__head" id="latest-videos">
+          <h2>Latest property videos</h2>
+          <p>Browse recent uploads from our social channels. Ask us for current availability and pricing if a space catches your eye.</p>
         </div>
+        <div class="social-videos">
+          <article class="social-video">
+            <h3>Latest on YouTube</h3>
+            <iframe class="social-video__player" title="Pune Commercial Connect YouTube uploads"
+              src="https://www.youtube-nocookie.com/embed/videoseries?list=UUc0yTM7BtKaduW3wOMHuIwA&amp;playsinline=1"
+              loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <a href="https://www.youtube.com/playlist?list=UUc0yTM7BtKaduW3wOMHuIwA" target="_blank" rel="noopener">Open uploads on YouTube <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="social-video">
+            <h3>Latest on Instagram</h3>
+            <iframe class="social-video__instagram" title="Recent posts from Kargil Realtor on Instagram"
+              src="https://www.instagram.com/kargilrealtor.official/embed/" loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <a href="https://www.instagram.com/kargilrealtor.official/" target="_blank" rel="noopener">Open profile on Instagram <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <a class="btn btn--primary video-enquiry" href="https://wa.me/919881154098"
+          data-wa="Hi Kargil Realtor, I saw a property video on your website. Can you confirm the price and availability?&#10;Video title or link: &#10;Source: Website video feed">Ask about a video on WhatsApp</a>
+        <h3 class="reels__catalogue-title">Tours for listed properties</h3>
         <div class="reelnav">
           <button class="reelnav__btn" type="button" id="reel-prev" aria-label="Previous reels">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>

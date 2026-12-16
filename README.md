@@ -37,6 +37,12 @@ Change `status: "available"` to `status: "rented"`. The card gets a "Rented" ove
 
 Paste the profile links into `instagramUrl` and `youtubeUrl` in `js/config.js`. The buttons stay hidden until then.
 
+## Automatically updated social videos
+
+The homepage’s **Latest property videos** section shows the public YouTube uploads playlist and Instagram’s public profile preview. New public YouTube uploads, including eligible Shorts, and recent public Instagram posts appear through the platform players. Keep video embedding enabled where supported. The direct profile links also work as fallbacks.
+
+Use a property title or caption with **sale or rent, location, carpet area and asking price**. If a property is no longer available, update the caption on the platform. The social section does not change the searchable website inventory in `js/listings.js`. Enquiries from the website video button go to WhatsApp.
+
 ## Preview on this computer
 
 ```
