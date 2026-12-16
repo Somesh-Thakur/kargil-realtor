@@ -1,0 +1,29 @@
+name: Refresh YouTube uploads
+on:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/youtube-uploads.yml'
+      - 'scripts/refresh-youtube-uploads.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-uploads
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/refresh-youtube-uploads.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

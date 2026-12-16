@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://kargilrealtor.someshthakur.tech/assets/og.jpg" />
   <!-- fonts are self-hosted (no trip to Google), the one used above the fold is preloaded -->
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=5" />
+  <link rel="stylesheet" href="css/site.css?v=6" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -307,10 +307,20 @@
         <div class="social-videos">
           <article class="social-video">
             <h3>Latest on YouTube</h3>
-            <iframe class="social-video__player" title="Pune Commercial Connect YouTube uploads"
-              src="https://www.youtube.com/embed/videoseries?list=UUc0yTM7BtKaduW3wOMHuIwA&amp;playsinline=1&amp;rel=0"
-              loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-              allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <ul class="youtube-uploads" id="youtube-uploads">
+              <li><a class="youtube-upload" href="https://www.youtube.com/watch?v=uozdwBUjgsg" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/uozdwBUjgsg/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+                <span>Pune Mein Office Rent Par Lene Se Pehle Ye 5 Things Check Karo! 🚨 #shorts</span>
+              </a></li>
+              <li><a class="youtube-upload" href="https://www.youtube.com/watch?v=hssfvIQCnHw" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/hssfvIQCnHw/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+                <span>12 Seater Office for Rent in Viman Nagar, Pune | Cabin + Meeting Room | ₹60K</span>
+              </a></li>
+              <li><a class="youtube-upload" href="https://www.youtube.com/watch?v=zowoloDPtt4" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/zowoloDPtt4/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+                <span>Furnished Office for Rent in Viman Nagar, Pune | 9 Workstations + Cabin | ₹85K</span>
+              </a></li>
+            </ul>
             <a href="https://www.youtube.com/playlist?list=UUc0yTM7BtKaduW3wOMHuIwA" target="_blank" rel="noopener">Open uploads on YouTube <span aria-hidden="true">↗</span></a>
           </article>
           <article class="social-video">
@@ -537,5 +547,6 @@
   <script src="js/config.js" defer></script>
   <script src="js/listings.js" defer></script>
   <script src="js/app.js?v=2" defer></script>
+  <script src="js/youtube-uploads.js" defer></script>
 </body>
 </html>
