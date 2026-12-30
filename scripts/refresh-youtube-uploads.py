@@ -4,12 +4,16 @@ import base64
 import json
 import os
 import re
+import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
 BRANCH = "video-feed"
 CHANNEL = "UCc0yTM7BtKaduW3wOMHuIwA"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL
+FEED_RETRY_DELAYS = (5, 15, 30)  # seconds to wait before each retry
 ATOM = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
@@ -28,10 +32,36 @@ def read_uploads(xml):
     raise ValueError("The YouTube feed returned fewer than three valid uploads")
 
 
-def main():
+def is_transient(error):
+    """YouTube's feed briefly answers 5xx or 429, or times out, now and then."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or error.code >= 500
+    return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
+def fetch_feed():
+    """Return the feed body, or None if YouTube stays unavailable after every retry."""
     request = urllib.request.Request(FEED, headers={"User-Agent": "KargilRealtorVideoFeed/1.0"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        uploads = read_uploads(response.read(1_000_000))
+    for attempt, delay in enumerate((0, *FEED_RETRY_DELAYS), start=1):
+        if delay:
+            time.sleep(delay)
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.read(1_000_000)
+        except Exception as error:
+            if not is_transient(error):
+                raise
+            print(f"YouTube feed attempt {attempt} failed: {error}", file=sys.stderr)
+    return None
+
+
+def main():
+    xml = fetch_feed()
+    if xml is None:
+        # Keep the cards from the last good refresh; the next hourly run tries again.
+        print("::warning::YouTube feed was unavailable after retries; keeping the current cards")
+        return
+    uploads = read_uploads(xml)
 
     repository = os.environ["GITHUB_REPOSITORY"]
     api = f'{os.environ["GITHUB_API_URL"]}/repos/{repository}/contents/youtube.json'
